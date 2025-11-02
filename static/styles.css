@@ -1,0 +1,242 @@
+/*
+===============================================================================
+Projekt: Reconnect – UI Styles (Pastell Pfirsich)
+Beschreibung: Helles, freundliches, flaches Design mit Wheel-Pickern, NFC & QR
+Autor: [Dein Name]
+Lizenz: MIT License
+===============================================================================
+*/
+
+:root {
+  /* Pastell-Palette */
+  --bg: #FFF9F5;
+  --card: #FFFFFF;
+  --elev: #FFFFFF;
+  --text: #2B2B2B;
+  --muted: #7A7A7A;
+  --accent: #FFB38A;
+  --accent-strong: #FF9E70;
+  --accent-soft: #FFE1D2;
+  --border: #F0E6DE;
+
+  /* Typografie */
+  --fs-base: clamp(0.92rem, 1.9vw, 1rem);
+  --fs-small: clamp(0.82rem, 1.6vw, 0.92rem);
+
+  /* Geometrie */
+  --tabbar-h: clamp(52px, 9vh, 64px);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 10px 24px rgba(52, 61, 75, 0.06);
+
+  /* Picker */
+  --row-h: clamp(36px, 5.2vh, 44px);
+
+  /* Viewport Variablen (via JS gesetzt) */
+  --vw: 1vw;
+  --vh: 1vh;
+}
+
+/* Basislayout --------------------------------------------------------------- */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  width: calc(var(--vw) * 100);
+  height: calc(var(--vh) * 100);
+  overflow: hidden;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  font-size: var(--fs-base);
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Tabs-Container ------------------------------------------------------------ */
+#tab-container {
+  display: flex;
+  width: calc(var(--vw) * 400); /* 4 Tabs */
+  height: calc(var(--vh) * 100 - var(--tabbar-h));
+  transition: transform 280ms cubic-bezier(.2,.7,.2,1);
+  will-change: transform;
+}
+.tab-page {
+  flex: 0 0 calc(var(--vw) * 100);
+  padding: 16px clamp(14px, 4vw, 22px) 22px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.tab-page::-webkit-scrollbar { display: none; }
+
+/* Picker: Wrapper mit drei Spalten ----------------------------------------- */
+.picker-wrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin: 6px 0 14px;
+}
+.picker-wrap::before,
+.picker-wrap::after {
+  content: "";
+  position: absolute; left: 0; right: 0;
+  height: calc(var(--row-h) * 1.2);
+  pointer-events: none;
+  z-index: 3;
+}
+.picker-wrap::before {
+  top: 0;
+  background: linear-gradient(180deg, rgba(255,249,245,1), rgba(255,249,245,0));
+}
+.picker-wrap::after {
+  bottom: 0;
+  background: linear-gradient(0deg, rgba(255,249,245,1), rgba(255,249,245,0));
+}
+.picker-center {
+  position: absolute;
+  top: 50%;
+  left: 0; right: 0;
+  height: var(--row-h);
+  transform: translateY(-50%);
+  border-radius: 10px;
+  border: 1px dashed var(--accent-strong);
+  background: rgba(255, 179, 138, 0.05);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Spalten (Wheel) ----------------------------------------------------------- */
+.picker-column {
+  height: clamp(240px, 36vh, 380px);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  box-shadow: var(--shadow);
+  mask-image: linear-gradient(180deg, transparent 0%, black 18%, black 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 18%, black 82%, transparent 100%);
+  position: relative;
+}
+.picker-column::-webkit-scrollbar { display: none; }
+.picker-item {
+  height: var(--row-h);
+  display: grid;
+  place-items: center;
+  scroll-snap-align: center;
+  color: var(--text);
+}
+.picker-item small { color: var(--muted); font-size: var(--fs-small); }
+
+/* Input & Toggle ------------------------------------------------------------ */
+.field-label { display:block; margin: 8px 2px 6px; color: var(--muted); font-size: var(--fs-small); }
+.input {
+  width: 100%;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  outline: none;
+  transition: border 150ms, box-shadow 150ms;
+}
+.input:focus { border-color: var(--accent-strong); box-shadow: 0 0 0 4px rgba(255,179,138,0.25); }
+
+.toggle-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-top: 10px;
+  box-shadow: var(--shadow);
+}
+.toggle-text .title { font-weight: 600; }
+.toggle-text .subtitle { color: var(--muted); font-size: var(--fs-small); margin-top: 2px; }
+.switch { position: relative; display: inline-block; width: 48px; height: 28px; }
+.switch input { display: none; }
+.slider { position: absolute; inset: 0; background: #EADDD2; border-radius: 999px; transition: 180ms; }
+.slider:before {
+  content: ""; position: absolute; left: 3px; top: 3px;
+  width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: 180ms;
+  box-shadow: 0 1px 4px rgba(0,0,0,.15);
+}
+.switch input:checked + .slider { background: var(--accent); }
+.switch input:checked + .slider:before { transform: translateX(20px); }
+
+/* Buttons ------------------------------------------------------------------- */
+.btn-row { display: grid; justify-items: center; margin-top: 14px; }
+.btn {
+  border: none; border-radius: 12px; padding: 12px 18px;
+  font-weight: 600; cursor: pointer; transition: transform 90ms, background 140ms, box-shadow 140ms;
+}
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--accent); color: #4A2E23; box-shadow: 0 10px 24px rgba(255,179,138,0.35); }
+.btn.primary:hover { background: var(--accent-strong); }
+.btn.soft { background: var(--accent-soft); color: #5A443D; border: 1px solid var(--border); }
+
+/* Karten-Listen ------------------------------------------------------------- */
+.card-list { list-style: none; margin: 6px 0 100px; padding: 0; }
+.card-list .empty { color: var(--muted); text-align: center; padding: 16px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow); }
+.proposal { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.proposal .meta { display: flex; flex-direction: column; gap: 4px; }
+.proposal .title { font-weight: 650; }
+.proposal .sub { color: var(--muted); font-size: var(--fs-small); }
+.badge { font-size: var(--fs-small); background: #FFEBDD; border: 1px solid #FFD7BF; color: #6A3C2A; padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+
+/* Freunde ------------------------------------------------------------------- */
+.contact-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.contact-left { display: flex; align-items: center; gap: 10px; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); }
+.contact-name { font-weight: 600; }
+.contact-id { color: var(--muted); font-size: var(--fs-small); }
+.friend-btn { padding: 8px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--elev); color: #6A3C2A; font-size: var(--fs-small); }
+
+/* Profil & Privacy ---------------------------------------------------------- */
+.profile-card { display: grid; gap: 12px; }
+.avatar-wrap { display: grid; place-items: center; }
+.avatar-lg { width: 120px; height: 120px; border-radius: 50%; border: 2px solid var(--border); box-shadow: var(--shadow); object-fit: cover; }
+.profile-actions { display: grid; justify-items: center; }
+.nfc-section { display: grid; gap: 8px; }
+.nfc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.qr-section { display: grid; justify-items: center; gap: 8px; margin-top: 6px; }
+.qr-title { font-weight: 600; }
+.privacy-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.privacy-text { font-size: var(--fs-small); color: var(--muted); }
+
+/* Privacy Overlay (nur ich-tab) */
+#privacy-overlay {
+  position: fixed; inset: 0; display: none; place-items: center;
+  background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(9px);
+  z-index: 20;
+}
+#privacy-overlay .blur-note {
+  background: var(--card); border: 1px solid var(--border);
+  padding: 12px 16px; border-radius: 12px; color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+/* Tabbar unten -------------------------------------------------------------- */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: var(--tabbar-h);
+  background: rgba(255, 255, 255, 0.86);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  box-shadow: 0 -10px 24px rgba(52,61,75,0.06);
+}
+.nav-btn {
+  appearance: none; background: none; color: #B78E7B;
+  border: none; height: 100%; width: 100%;
+  display: grid; justify-items: center; align-content: center; gap: 6px;
+}
+.ico { width: 22px; height: 22px; display: block; }
+.nav-btn .indicator { width: 28px; height: 3px; border-radius: 3px; background: transparent; display: block; }
+.nav-btn.active { color: var(--accent-strong); }
+.nav-btn.active .indicator { background: var(--accent-strong); }
+
+/* Print/Screenshot (Best effort) ------------------------------------------- */
+@media print {
+  body { display: none; }
+}
